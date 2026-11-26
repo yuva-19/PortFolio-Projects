@@ -1,0 +1,415 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook 12",
+    "content": "\\about\n-- Add foreign key between orders and customers\n\nALTER TABLE orders\nADD CONSTRAINT fk_orders_customers\nFOREIGN KEY (customer_id)\nREFERENCES customers(customer_id);\n-- Add foreign key between products and categories\n\nALTER TABLE products\nADD CONSTRAINT fk_products_categories\nFOREIGN KEY (category_id)\nREFERENCES categories(category_id);\n-- Add foreign key between products and departments\n\nALTER TABLE products\nADD CONSTRAINT fk_products_departments\nFOREIGN KEY (department_id)\nREFERENCES departments(department_id);\n-- Add foreign key between order_items and orders\n\nALTER TABLE order_items\nADD CONSTRAINT fk_order_items_orders\nFOREIGN KEY (order_id)\nREFERENCES orders(order_id);\n-- Add foreign key between order_items and products\n\nALTER TABLE order_items\nADD CONSTRAINT fk_order_items_products\nFOREIGN KEY (product_id)\nREFERENCES products(product_id);\n-- Add foreign key between shipping_details and orders\n\nALTER TABLE shipping_details\nADD CONSTRAINT fk_shipping_details_orders\nFOREIGN KEY (order_id)\nREFERENCES orders(order_id);\n-- View foreign key relationships\n\nSELECT\n    TABLE_NAME,\n    CONSTRAINT_NAME,\n    REFERENCED_TABLE_NAME\nFROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE\nWHERE TABLE_SCHEMA = 'supplychainiq'\nAND REFERENCED_TABLE_NAME IS NOT NULL\nORDER BY TABLE_NAME;\nForeign KeysPRIMARYcategory_idcategory_name",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 48,
+                    "column": 44
+                },
+                "position": {
+                    "lineNumber": 48,
+                    "column": 44
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 31,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -12
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 1,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "content": "Welcome to the DB Notebook.\n\nUse DB Notebooks to explore MySQL data with executable SQL, JavaScript, and TypeScript code blocks.\n\n* Press Ctrl+Enter to execute or re-execute the selected code block.\n* Use Up and Down keys to move between code blocks.\n* Use Ctrl+Up and Ctrl+Down to navigate through the command history.\n\n* Execute \\sql to switch to SQL, \\js to JavaScript and \\ts to TypeScript mode.\n* Execute \\help or \\? for help;",
+                            "language": "ansi"
+                        }
+                    ]
+                },
+                "currentHeight": 192,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 6
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 2,
+                "end": 7,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "b1b71bfa-18cd-4d7f-cc76-e4ca8dc19ef4",
+                            "content": "OK, 65752 rows affected in 804.62ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 163
+                        },
+                        "contentStart": 49,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 8,
+                "end": 13,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "965dd297-df18-4357-f171-4059a39954e6",
+                            "content": "OK, 118 rows affected in 63.873ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 172
+                        },
+                        "contentStart": 52,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 14,
+                "end": 19,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "1c6c47cc-42f1-4348-c3b6-c2df070edb2d",
+                            "content": "OK, 118 rows affected in 54.239ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 179
+                        },
+                        "contentStart": 53,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 20,
+                "end": 25,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "5d38a595-0210-4425-828a-5232ee2b6445",
+                            "content": "OK, 180519 rows affected in 1.7218608856201172s"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 163
+                        },
+                        "contentStart": 51,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 26,
+                "end": 31,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "155ff625-ce77-435e-fe50-3c4d8b5a11ba",
+                            "content": "OK, 180519 rows affected in 1.9786186218261719s"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 173
+                        },
+                        "contentStart": 53,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 32,
+                "end": 37,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "7febdd24-736a-45af-b308-f0c747fdac70",
+                            "content": "OK, 65752 rows affected in 777.535ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 178
+                        },
+                        "contentStart": 56,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 38,
+                "end": 47,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "9f71fb95-96d0-48b8-d3d6-9c74d12b0ee2"
+                    ]
+                },
+                "currentHeight": 352,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 241
+                        },
+                        "contentStart": 35,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "f57fc2bc-0667-40e1-cbda-e870dafa9627",
+                    "resultId": "9f71fb95-96d0-48b8-d3d6-9c74d12b0ee2",
+                    "rows": [
+                        {
+                            "0": "order_items",
+                            "1": "fk_order_items_orders",
+                            "2": "orders"
+                        },
+                        {
+                            "0": "order_items",
+                            "1": "fk_order_items_products",
+                            "2": "products"
+                        },
+                        {
+                            "0": "orders",
+                            "1": "fk_orders_customers",
+                            "2": "customers"
+                        },
+                        {
+                            "0": "products",
+                            "1": "fk_products_categories",
+                            "2": "categories"
+                        },
+                        {
+                            "0": "products",
+                            "1": "fk_products_departments",
+                            "2": "departments"
+                        },
+                        {
+                            "0": "shipping_details",
+                            "1": "fk_shipping_details_orders",
+                            "2": "orders"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "TABLE_NAME",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "CONSTRAINT_NAME",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "REFERENCED_TABLE_NAME",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 6 records retrieved in 2.474ms"
+                    },
+                    "totalRowCount": 6,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- View foreign key relationships\n\nSELECT\n    TABLE_NAME,\n    CONSTRAINT_NAME,\n    REFERENCED_TABLE_NAME\nFROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE\nWHERE TABLE_SCHEMA = 'supplychainiq'\nAND REFERENCED_TABLE_NAME IS NOT NULL\nORDER BY TABLE_NAME",
+                    "updatable": false,
+                    "fullTableName": "INFORMATION_SCHEMA.KEY_COLUMN_USAGE"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 48,
+                "end": 48,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 43
+                        },
+                        "contentStart": 0,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}

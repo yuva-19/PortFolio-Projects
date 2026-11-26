@@ -1,0 +1,2441 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook 10",
+    "content": "-- Select SupplyChainIQ database\n\nUSE supplychainiq;\n\nSELECT DATABASE();\n-- Populate categories from staging data\n\nINSERT INTO categories (category_id, category_name)\nSELECT DISTINCT\n    `Product Category Id`,\n    `Category Name`\nFROM stg_supply_chain;\n-- Populate departments from staging data\n\nINSERT INTO departments (department_id, department_name)\nSELECT DISTINCT\n    `Department Id`,\n    `Department Name`\nFROM stg_supply_chain;\n-- Populate customers with unique customer records\n\nINSERT INTO customers (\n    customer_id,\n    customer_city,\n    customer_country,\n    customer_segment,\n    customer_state,\n    latitude,\n    longitude\n)\nSELECT DISTINCT\n    `Order Customer Id`,\n    `Customer City`,\n    `Customer Country`,\n    `Customer Segment`,\n    `Customer State`,\n    `Latitude`,\n    `Longitude`\nFROM stg_supply_chain;\n-- Populate products with unique product records\n\nINSERT INTO products (\n    product_id,\n    product_name,\n    product_price,\n    category_id,\n    department_id\n)\nSELECT DISTINCT\n    `Order Item Cardprod Id`,\n    `Product Name`,\n    `Product Price`,\n    `Product Category Id`,\n    `Department Id`\nFROM stg_supply_chain;\n-- Populate unique order records\n\nINSERT INTO orders (\n    order_id,\n    customer_id,\n    order_date,\n    order_status,\n    order_type,\n    market\n)\nSELECT DISTINCT\n    `Order Id`,\n    `Order Customer Id`,\n    `order date (DateOrders)`,\n    `Order Status`,\n    `Type`,\n    `Market`\nFROM stg_supply_chain;\n-- Populate shipping details for each order\n\nINSERT INTO shipping_details (\n    order_id,\n    shipping_mode,\n    delivery_status,\n    days_for_shipping_real,\n    days_for_shipment_scheduled,\n    shipping_date,\n    late_delivery_risk\n)\nSELECT DISTINCT\n    `Order Id`,\n    `Shipping Mode`,\n    `Delivery Status`,\n    `Days for shipping (real)`,\n    `Days for shipment (scheduled)`,\n    `shipping date (DateOrders)`,\n    `Late_delivery_risk`\nFROM stg_supply_chain;\n-- Populate individual order items\n\nINSERT INTO order_items (\n    order_item_id,\n    order_id,\n    product_id,\n    quantity,\n    product_price,\n    discount,\n    discount_rate,\n    sales,\n    order_item_total,\n    profit_per_order,\n    benefit_per_order,\n    sales_per_customer,\n    profit_ratio\n)\nSELECT\n    `Order Item Id`,\n    `Order Id`,\n    `Order Item Cardprod Id`,\n    `Order Item Quantity`,\n    `Order Item Product Price`,\n    `Order Item Discount`,\n    `Order Item Discount Rate`,\n    `Sales`,\n    `Order Item Total`,\n    `Order Profit Per Order`,\n    `Benefit per order`,\n    `Sales per customer`,\n    `Order Item Profit Ratio`\nFROM stg_supply_chain;\n-- Verify the number of records populated in each table\n\nSELECT 'categories' AS table_name, COUNT(*) AS total_rows FROM categories\nUNION ALL\nSELECT 'departments', COUNT(*) FROM departments\nUNION ALL\nSELECT 'customers', COUNT(*) FROM customers\nUNION ALL\nSELECT 'products', COUNT(*) FROM products\nUNION ALL\nSELECT 'orders', COUNT(*) FROM orders\nUNION ALL\nSELECT 'shipping_details', COUNT(*) FROM shipping_details\nUNION ALL\nSELECT 'order_items', COUNT(*) FROM order_items;\n-- Compare order and order item counts with staging data\n\nSELECT\n    COUNT(DISTINCT `Order Id`) AS total_orders,\n    COUNT(DISTINCT `Order Item Id`) AS total_order_items\nFROM stg_supply_chain;\n-- Inspect categories and departments\n\nSELECT * FROM categories ORDER BY category_id;\n\nSELECT * FROM departments ORDER BY department_id;\n-- Inspect products and customers\n\nSELECT * FROM products LIMIT 10;\n\nSELECT * FROM customers LIMIT 10;\n\n-- Inspect orders and shipping details\n\nSELECT * FROM orders LIMIT 10;\n\nSELECT * FROM shipping_details LIMIT 10;\n\n-- Inspect order item records\n\nSELECT * FROM order_items LIMIT 10;\n",
+    "options": {
+        "tabSize": 4,
+        "insertSpaces": true,
+        "indentSize": 4,
+        "defaultEOL": "CRLF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 167,
+                    "column": 1
+                },
+                "position": {
+                    "lineNumber": 167,
+                    "column": 1
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 131,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -1
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 5,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "acd1edd5-a526-4eb7-b7e2-827973727ad9",
+                        "0354935c-1bd3-411e-f88b-2eff151bbe22"
+                    ]
+                },
+                "currentHeight": 107,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 52
+                        },
+                        "contentStart": 34,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 52,
+                            "length": 20
+                        },
+                        "contentStart": 54,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "acd1edd5-a526-4eb7-b7e2-827973727ad9",
+                    "rows": [
+                        {
+                            "0": "supplychainiq"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "DATABASE()",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 1 record retrieved in 0.732ms"
+                    },
+                    "totalRowCount": 1,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 1,
+                    "sql": "\n\nSELECT DATABASE()",
+                    "updatable": false,
+                    "fullTableName": ""
+                },
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "0354935c-1bd3-411e-f88b-2eff151bbe22",
+                    "rows": [],
+                    "columns": [
+                        {
+                            "title": "*",
+                            "field": "0",
+                            "dataType": {
+                                "type": 0
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 0 records retrieved in 0.723ms"
+                    },
+                    "totalRowCount": 0,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- Select SupplyChainIQ database\n\nUSE supplychainiq",
+                    "updatable": false
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 6,
+                "end": 12,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "20807ace-6beb-4f97-fca5-222e0913fccc",
+                            "content": "OK, 51 rows affected in 219.026ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 179
+                        },
+                        "contentStart": 42,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 13,
+                "end": 19,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "8e95d026-628c-441d-a5a5-2a4e85fe9614",
+                            "content": "OK, 11 rows affected in 262.699ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 181
+                        },
+                        "contentStart": 43,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 20,
+                "end": 39,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "ae168ddf-352f-41d8-edd3-4adcbd1af45a",
+                            "content": "OK, 20652 rows affected in 449.362ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 392
+                        },
+                        "contentStart": 52,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 40,
+                "end": 55,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "eed19e82-0cd3-4927-c680-432f4602d4b4",
+                            "content": "OK, 118 rows affected in 187.788ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 319
+                        },
+                        "contentStart": 50,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 56,
+                "end": 73,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "a87ef945-7bd4-414e-ecf3-7b4d0efb31b3",
+                            "content": "OK, 65752 rows affected in 777.164ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 304
+                        },
+                        "contentStart": 34,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 74,
+                "end": 93,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "8b324d0c-a4c7-4d69-cbfd-0a4adfba34d2",
+                            "content": "OK, 65752 rows affected in 699.263ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 461
+                        },
+                        "contentStart": 45,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 94,
+                "end": 125,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "fed49e90-ecfb-431e-aff2-e338f37d38d5",
+                            "content": "OK, 180519 rows affected in 1.5870063304901123s"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 660
+                        },
+                        "contentStart": 36,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 126,
+                "end": 140,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "fd248459-86e4-4f90-e8ca-dbf6e6d9539a"
+                    ]
+                },
+                "currentHeight": 352,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 469
+                        },
+                        "contentStart": 57,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "fd248459-86e4-4f90-e8ca-dbf6e6d9539a",
+                    "rows": [
+                        {
+                            "0": "categories",
+                            "1": 51
+                        },
+                        {
+                            "0": "departments",
+                            "1": 11
+                        },
+                        {
+                            "0": "customers",
+                            "1": 20652
+                        },
+                        {
+                            "0": "products",
+                            "1": 118
+                        },
+                        {
+                            "0": "orders",
+                            "1": 65752
+                        },
+                        {
+                            "0": "shipping_details",
+                            "1": 65752
+                        },
+                        {
+                            "0": "order_items",
+                            "1": 180519
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "table_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "total_rows",
+                            "field": "1",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 7 records retrieved in 53.352ms"
+                    },
+                    "totalRowCount": 7,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- Verify the number of records populated in each table\n\nSELECT 'categories' AS table_name, COUNT(*) AS total_rows FROM categories\nUNION ALL\nSELECT 'departments', COUNT(*) FROM departments\nUNION ALL\nSELECT 'customers', COUNT(*) FROM customers\nUNION ALL\nSELECT 'products', COUNT(*) FROM products\nUNION ALL\nSELECT 'orders', COUNT(*) FROM orders\nUNION ALL\nSELECT 'shipping_details', COUNT(*) FROM shipping_details\nUNION ALL\nSELECT 'order_items', COUNT(*) FROM order_items",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 141,
+                "end": 146,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "4477d1f9-7220-4d4d-b2f9-8796027aa9b5"
+                    ]
+                },
+                "currentHeight": 352,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 192
+                        },
+                        "contentStart": 58,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "4477d1f9-7220-4d4d-b2f9-8796027aa9b5",
+                    "rows": [
+                        {
+                            "0": 65752,
+                            "1": 180519
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "total_orders",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "total_order_items",
+                            "field": "1",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 1 record retrieved in 202.363ms"
+                    },
+                    "totalRowCount": 1,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- Compare order and order item counts with staging data\n\nSELECT\n    COUNT(DISTINCT `Order Id`) AS total_orders,\n    COUNT(DISTINCT `Order Item Id`) AS total_order_items\nFROM stg_supply_chain",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 147,
+                "end": 151,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "a5e34da7-ab39-46ad-d08f-ac0f11d7a504",
+                        "6ca6974b-608f-41a3-be30-0d17ef0b05e2"
+                    ]
+                },
+                "currentHeight": 352,
+                "currentSet": 2,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 85
+                        },
+                        "contentStart": 39,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 85,
+                            "length": 51
+                        },
+                        "contentStart": 87,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "a5e34da7-ab39-46ad-d08f-ac0f11d7a504",
+                    "rows": [
+                        {
+                            "0": 2,
+                            "1": "Soccer"
+                        },
+                        {
+                            "0": 3,
+                            "1": "Baseball & Softball"
+                        },
+                        {
+                            "0": 4,
+                            "1": "Basketball"
+                        },
+                        {
+                            "0": 5,
+                            "1": "Lacrosse"
+                        },
+                        {
+                            "0": 6,
+                            "1": "Tennis & Racquet"
+                        },
+                        {
+                            "0": 7,
+                            "1": "Hockey"
+                        },
+                        {
+                            "0": 9,
+                            "1": "Cardio Equipment"
+                        },
+                        {
+                            "0": 10,
+                            "1": "Strength Training"
+                        },
+                        {
+                            "0": 11,
+                            "1": "Fitness Accessories"
+                        },
+                        {
+                            "0": 12,
+                            "1": "Boxing & MMA"
+                        },
+                        {
+                            "0": 13,
+                            "1": "Electronics"
+                        },
+                        {
+                            "0": 16,
+                            "1": "As Seen on  TV!"
+                        },
+                        {
+                            "0": 17,
+                            "1": "Cleats"
+                        },
+                        {
+                            "0": 18,
+                            "1": "Men's Footwear"
+                        },
+                        {
+                            "0": 24,
+                            "1": "Women's Apparel"
+                        },
+                        {
+                            "0": 26,
+                            "1": "Girls' Apparel"
+                        },
+                        {
+                            "0": 29,
+                            "1": "Shop By Sport"
+                        },
+                        {
+                            "0": 30,
+                            "1": "Men's Golf Clubs"
+                        },
+                        {
+                            "0": 31,
+                            "1": "Women's Golf Clubs"
+                        },
+                        {
+                            "0": 32,
+                            "1": "Golf Apparel"
+                        },
+                        {
+                            "0": 33,
+                            "1": "Golf Shoes"
+                        },
+                        {
+                            "0": 34,
+                            "1": "Golf Bags & Carts"
+                        },
+                        {
+                            "0": 35,
+                            "1": "Golf Gloves"
+                        },
+                        {
+                            "0": 36,
+                            "1": "Golf Balls"
+                        },
+                        {
+                            "0": 37,
+                            "1": "Electronics"
+                        },
+                        {
+                            "0": 38,
+                            "1": "Kids' Golf Clubs"
+                        },
+                        {
+                            "0": 40,
+                            "1": "Accessories"
+                        },
+                        {
+                            "0": 41,
+                            "1": "Trade-In"
+                        },
+                        {
+                            "0": 43,
+                            "1": "Camping & Hiking"
+                        },
+                        {
+                            "0": 44,
+                            "1": "Hunting & Shooting"
+                        },
+                        {
+                            "0": 45,
+                            "1": "Fishing"
+                        },
+                        {
+                            "0": 46,
+                            "1": "Indoor/Outdoor Games"
+                        },
+                        {
+                            "0": 48,
+                            "1": "Water Sports"
+                        },
+                        {
+                            "0": 59,
+                            "1": "Books "
+                        },
+                        {
+                            "0": 60,
+                            "1": "Baby "
+                        },
+                        {
+                            "0": 61,
+                            "1": "CDs "
+                        },
+                        {
+                            "0": 62,
+                            "1": "Cameras "
+                        },
+                        {
+                            "0": 63,
+                            "1": "Children's Clothing"
+                        },
+                        {
+                            "0": 64,
+                            "1": "Computers"
+                        },
+                        {
+                            "0": 65,
+                            "1": "Consumer Electronics"
+                        },
+                        {
+                            "0": 66,
+                            "1": "Crafts"
+                        },
+                        {
+                            "0": 67,
+                            "1": "DVDs"
+                        },
+                        {
+                            "0": 68,
+                            "1": "Garden"
+                        },
+                        {
+                            "0": 69,
+                            "1": "Health and Beauty"
+                        },
+                        {
+                            "0": 70,
+                            "1": "Men's Clothing"
+                        },
+                        {
+                            "0": 71,
+                            "1": "Music"
+                        },
+                        {
+                            "0": 72,
+                            "1": "Pet Supplies"
+                        },
+                        {
+                            "0": 73,
+                            "1": "Sporting Goods"
+                        },
+                        {
+                            "0": 74,
+                            "1": "Toys"
+                        },
+                        {
+                            "0": 75,
+                            "1": "Video Games"
+                        },
+                        {
+                            "0": 76,
+                            "1": "Women's Clothing"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "category_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "category_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 51 records retrieved in 1.415ms"
+                    },
+                    "totalRowCount": 51,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- Inspect categories and departments\n\nSELECT * FROM categories ORDER BY category_id",
+                    "updatable": true,
+                    "fullTableName": "categories"
+                },
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "6ca6974b-608f-41a3-be30-0d17ef0b05e2",
+                    "rows": [
+                        {
+                            "0": 2,
+                            "1": "Fitness"
+                        },
+                        {
+                            "0": 3,
+                            "1": "Footwear"
+                        },
+                        {
+                            "0": 4,
+                            "1": "Apparel"
+                        },
+                        {
+                            "0": 5,
+                            "1": "Golf"
+                        },
+                        {
+                            "0": 6,
+                            "1": "Outdoors"
+                        },
+                        {
+                            "0": 7,
+                            "1": "Fan Shop"
+                        },
+                        {
+                            "0": 8,
+                            "1": "Book Shop"
+                        },
+                        {
+                            "0": 9,
+                            "1": "Discs Shop"
+                        },
+                        {
+                            "0": 10,
+                            "1": "Technology"
+                        },
+                        {
+                            "0": 11,
+                            "1": "Pet Shop"
+                        },
+                        {
+                            "0": 12,
+                            "1": "Health and Beauty "
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "department_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "department_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 11 records retrieved in 0.979ms"
+                    },
+                    "totalRowCount": 11,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 1,
+                    "sql": "\n\nSELECT * FROM departments ORDER BY department_id",
+                    "updatable": true,
+                    "fullTableName": "departments"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 152,
+                "end": 166,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "905f6692-5e17-42ba-b514-7b67fd89f217",
+                        "cbe1fa31-c5c3-4c68-d07c-630279737e41",
+                        "03854df0-1e01-4b12-c629-f4562930bbb2",
+                        "fb0c6b58-181b-48eb-f965-64de59df0bc0",
+                        "a5af6271-46f3-4b10-c373-4822100064fb"
+                    ]
+                },
+                "currentHeight": 352,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 67
+                        },
+                        "contentStart": 35,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 67,
+                            "length": 35
+                        },
+                        "contentStart": 69,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 102,
+                            "length": 72
+                        },
+                        "contentStart": 144,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 174,
+                            "length": 42
+                        },
+                        "contentStart": 176,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 216,
+                            "length": 68
+                        },
+                        "contentStart": 249,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "905f6692-5e17-42ba-b514-7b67fd89f217",
+                    "rows": [
+                        {
+                            "0": 19,
+                            "1": "Nike Men's Fingertrap Max Training Shoe",
+                            "2": "124.99",
+                            "3": 2,
+                            "4": 2
+                        },
+                        {
+                            "0": 24,
+                            "1": "Elevation Training Mask 2.0",
+                            "2": "79.99",
+                            "3": 2,
+                            "4": 2
+                        },
+                        {
+                            "0": 35,
+                            "1": "adidas Brazuca 2014 Official Match Ball",
+                            "2": "159.99",
+                            "3": 3,
+                            "4": 2
+                        },
+                        {
+                            "0": 37,
+                            "1": "adidas Kids' F5 Messi FG Soccer Cleat",
+                            "2": "34.99",
+                            "3": 3,
+                            "4": 2
+                        },
+                        {
+                            "0": 44,
+                            "1": "adidas Men's F10 Messi TRX FG Soccer Cleat",
+                            "2": "59.99",
+                            "3": 3,
+                            "4": 2
+                        },
+                        {
+                            "0": 58,
+                            "1": "Diamondback Boys' Insight 24 Performance Hybr",
+                            "2": "299.99",
+                            "3": 4,
+                            "4": 2
+                        },
+                        {
+                            "0": 60,
+                            "1": "SOLE E25 Elliptical",
+                            "2": "999.99",
+                            "3": 4,
+                            "4": 2
+                        },
+                        {
+                            "0": 61,
+                            "1": "Diamondback Girls' Clarity 24 Hybrid Bike 201",
+                            "2": "299.99",
+                            "3": 4,
+                            "4": 2
+                        },
+                        {
+                            "0": 78,
+                            "1": "Nike Kids' Grade School KD VI Basketball Shoe",
+                            "2": "99.99",
+                            "3": 5,
+                            "4": 2
+                        },
+                        {
+                            "0": 93,
+                            "1": "Under Armour Men's Tech II T-Shirt",
+                            "2": "24.99",
+                            "3": 5,
+                            "4": 2
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "product_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "product_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "product_price",
+                            "field": "2",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "category_id",
+                            "field": "3",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "department_id",
+                            "field": "4",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 1.236ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- Inspect products and customers\n\nSELECT * FROM products LIMIT 10",
+                    "updatable": true,
+                    "fullTableName": "products"
+                },
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "cbe1fa31-c5c3-4c68-d07c-630279737e41",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "Brownsville",
+                            "2": "EE. UU.",
+                            "3": "Consumer",
+                            "4": "TX",
+                            "5": "25.953648",
+                            "6": "-97.507683"
+                        },
+                        {
+                            "0": 2,
+                            "1": "Littleton",
+                            "2": "EE. UU.",
+                            "3": "Consumer",
+                            "4": "CO",
+                            "5": "38.375595",
+                            "6": "-104.726021"
+                        },
+                        {
+                            "0": 3,
+                            "1": "Caguas",
+                            "2": "Puerto Rico",
+                            "3": "Consumer",
+                            "4": "PR",
+                            "5": "18.025375",
+                            "6": "-66.615082"
+                        },
+                        {
+                            "0": 4,
+                            "1": "San Marcos",
+                            "2": "EE. UU.",
+                            "3": "Consumer",
+                            "4": "CA",
+                            "5": "33.670021",
+                            "6": "-112.247078"
+                        },
+                        {
+                            "0": 5,
+                            "1": "Caguas",
+                            "2": "Puerto Rico",
+                            "3": "Home Office",
+                            "4": "PR",
+                            "5": "18.359104",
+                            "6": "-66.077911"
+                        },
+                        {
+                            "0": 6,
+                            "1": "Passaic",
+                            "2": "EE. UU.",
+                            "3": "Consumer",
+                            "4": "NJ",
+                            "5": "40.871540",
+                            "6": "-74.122635"
+                        },
+                        {
+                            "0": 7,
+                            "1": "Caguas",
+                            "2": "Puerto Rico",
+                            "3": "Corporate",
+                            "4": "PR",
+                            "5": "18.359095",
+                            "6": "-66.079956"
+                        },
+                        {
+                            "0": 8,
+                            "1": "Lawrence",
+                            "2": "EE. UU.",
+                            "3": "Corporate",
+                            "4": "MA",
+                            "5": "34.028275",
+                            "6": "-118.239136"
+                        },
+                        {
+                            "0": 9,
+                            "1": "Caguas",
+                            "2": "Puerto Rico",
+                            "3": "Consumer",
+                            "4": "PR",
+                            "5": "18.025280",
+                            "6": "-66.613068"
+                        },
+                        {
+                            "0": 10,
+                            "1": "Stafford",
+                            "2": "EE. UU.",
+                            "3": "Corporate",
+                            "4": "VA",
+                            "5": "38.471359",
+                            "6": "-77.414200"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "customer_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "customer_city",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "customer_country",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "customer_segment",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "customer_state",
+                            "field": "4",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "latitude",
+                            "field": "5",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "longitude",
+                            "field": "6",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 1.024ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 1,
+                    "sql": "\n\nSELECT * FROM customers LIMIT 10",
+                    "updatable": true,
+                    "fullTableName": "customers"
+                },
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "03854df0-1e01-4b12-c629-f4562930bbb2",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": 11599,
+                            "2": "2015-01-01 00:00:00",
+                            "3": "CLOSED",
+                            "4": "CASH",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 2,
+                            "1": 256,
+                            "2": "2015-01-01 00:21:00",
+                            "3": "PENDING_PAYMENT",
+                            "4": "PAYMENT",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 4,
+                            "1": 8827,
+                            "2": "2015-01-01 01:03:00",
+                            "3": "CLOSED",
+                            "4": "CASH",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 5,
+                            "1": 11318,
+                            "2": "2015-01-01 01:24:00",
+                            "3": "COMPLETE",
+                            "4": "DEBIT",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 7,
+                            "1": 4530,
+                            "2": "2015-01-01 02:06:00",
+                            "3": "COMPLETE",
+                            "4": "DEBIT",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 8,
+                            "1": 2911,
+                            "2": "2015-01-01 02:27:00",
+                            "3": "PROCESSING",
+                            "4": "TRANSFER",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 9,
+                            "1": 5657,
+                            "2": "2015-01-01 02:48:00",
+                            "3": "PENDING_PAYMENT",
+                            "4": "PAYMENT",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 10,
+                            "1": 5648,
+                            "2": "2015-01-01 03:09:00",
+                            "3": "PENDING_PAYMENT",
+                            "4": "PAYMENT",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 11,
+                            "1": 918,
+                            "2": "2015-01-01 03:30:00",
+                            "3": "PAYMENT_REVIEW",
+                            "4": "PAYMENT",
+                            "5": "LATAM"
+                        },
+                        {
+                            "0": 12,
+                            "1": 1837,
+                            "2": "2015-01-01 03:51:00",
+                            "3": "CLOSED",
+                            "4": "CASH",
+                            "5": "LATAM"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "order_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "customer_id",
+                            "field": "1",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "order_date",
+                            "field": "2",
+                            "dataType": {
+                                "type": 26,
+                                "dateTimePrecision": 8,
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "order_status",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "order_type",
+                            "field": "4",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "market",
+                            "field": "5",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 0.693ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 2,
+                    "sql": "\n\n-- Inspect orders and shipping details\n\nSELECT * FROM orders LIMIT 10",
+                    "updatable": true,
+                    "fullTableName": "orders"
+                },
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "fb0c6b58-181b-48eb-f965-64de59df0bc0",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": 77202,
+                            "2": "Standard Class",
+                            "3": "Advance shipping",
+                            "4": 3,
+                            "5": 4,
+                            "6": "2018-02-03 22:56:00",
+                            "7": 0
+                        },
+                        {
+                            "0": 2,
+                            "1": 75939,
+                            "2": "Standard Class",
+                            "3": "Late delivery",
+                            "4": 5,
+                            "5": 4,
+                            "6": "2018-01-18 12:27:00",
+                            "7": 1
+                        },
+                        {
+                            "0": 3,
+                            "1": 75938,
+                            "2": "Standard Class",
+                            "3": "Shipping on time",
+                            "4": 4,
+                            "5": 4,
+                            "6": "2018-01-17 12:06:00",
+                            "7": 0
+                        },
+                        {
+                            "0": 4,
+                            "1": 75937,
+                            "2": "Standard Class",
+                            "3": "Advance shipping",
+                            "4": 3,
+                            "5": 4,
+                            "6": "2018-01-16 11:45:00",
+                            "7": 0
+                        },
+                        {
+                            "0": 5,
+                            "1": 75936,
+                            "2": "Standard Class",
+                            "3": "Advance shipping",
+                            "4": 2,
+                            "5": 4,
+                            "6": "2018-01-15 11:24:00",
+                            "7": 0
+                        },
+                        {
+                            "0": 6,
+                            "1": 75935,
+                            "2": "Standard Class",
+                            "3": "Shipping canceled",
+                            "4": 6,
+                            "5": 4,
+                            "6": "2018-01-19 11:03:00",
+                            "7": 0
+                        },
+                        {
+                            "0": 7,
+                            "1": 75934,
+                            "2": "First Class",
+                            "3": "Late delivery",
+                            "4": 2,
+                            "5": 1,
+                            "6": "2018-01-15 10:42:00",
+                            "7": 1
+                        },
+                        {
+                            "0": 8,
+                            "1": 75933,
+                            "2": "First Class",
+                            "3": "Late delivery",
+                            "4": 2,
+                            "5": 1,
+                            "6": "2018-01-15 10:21:00",
+                            "7": 1
+                        },
+                        {
+                            "0": 9,
+                            "1": 75932,
+                            "2": "Second Class",
+                            "3": "Late delivery",
+                            "4": 3,
+                            "5": 2,
+                            "6": "2018-01-16 10:00:00",
+                            "7": 1
+                        },
+                        {
+                            "0": 10,
+                            "1": 75931,
+                            "2": "First Class",
+                            "3": "Late delivery",
+                            "4": 2,
+                            "5": 1,
+                            "6": "2018-01-15 09:39:00",
+                            "7": 1
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "shipping_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "order_id",
+                            "field": "1",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "shipping_mode",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "delivery_status",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "days_for_shipping_real",
+                            "field": "4",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "days_for_shipment_scheduled",
+                            "field": "5",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "shipping_date",
+                            "field": "6",
+                            "dataType": {
+                                "type": 26,
+                                "dateTimePrecision": 8,
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "late_delivery_risk",
+                            "field": "7",
+                            "dataType": {
+                                "type": 1,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 3,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "BOOL",
+                                    "BOOLEAN",
+                                    "INT1"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 1.17ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 3,
+                    "sql": "\n\nSELECT * FROM shipping_details LIMIT 10",
+                    "updatable": true,
+                    "fullTableName": "shipping_details"
+                },
+                {
+                    "tabId": "386cb010-9b6e-4419-e5aa-55aec427b4de",
+                    "resultId": "a5af6271-46f3-4b10-c373-4822100064fb",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": 1,
+                            "2": 957,
+                            "3": 1,
+                            "4": "299.98",
+                            "5": "60.00",
+                            "6": "0.2000",
+                            "7": "299.98",
+                            "8": "239.98",
+                            "9": "88.79",
+                            "10": "88.79",
+                            "11": "239.98",
+                            "12": "0.3700"
+                        },
+                        {
+                            "0": 2,
+                            "1": 2,
+                            "2": 1073,
+                            "3": 1,
+                            "4": "199.99",
+                            "5": "6.00",
+                            "6": "0.0300",
+                            "7": "199.99",
+                            "8": "193.99",
+                            "9": "91.18",
+                            "10": "91.18",
+                            "11": "193.99",
+                            "12": "0.4700"
+                        },
+                        {
+                            "0": 3,
+                            "1": 2,
+                            "2": 502,
+                            "3": 5,
+                            "4": "50.00",
+                            "5": "22.50",
+                            "6": "0.0900",
+                            "7": "250.00",
+                            "8": "227.50",
+                            "9": "68.25",
+                            "10": "68.25",
+                            "11": "227.50",
+                            "12": "0.3000"
+                        },
+                        {
+                            "0": 4,
+                            "1": 2,
+                            "2": 403,
+                            "3": 1,
+                            "4": "129.99",
+                            "5": "22.10",
+                            "6": "0.1700",
+                            "7": "129.99",
+                            "8": "107.89",
+                            "9": "36.47",
+                            "10": "36.47",
+                            "11": "107.89",
+                            "12": "0.3400"
+                        },
+                        {
+                            "0": 5,
+                            "1": 4,
+                            "2": 897,
+                            "3": 2,
+                            "4": "24.99",
+                            "5": "9.00",
+                            "6": "0.1800",
+                            "7": "49.98",
+                            "8": "40.98",
+                            "9": "4.10",
+                            "10": "4.10",
+                            "11": "40.98",
+                            "12": "0.1000"
+                        },
+                        {
+                            "0": 6,
+                            "1": 4,
+                            "2": 365,
+                            "3": 5,
+                            "4": "59.99",
+                            "5": "3.00",
+                            "6": "0.0100",
+                            "7": "299.95",
+                            "8": "296.95",
+                            "9": "26.13",
+                            "10": "26.13",
+                            "11": "296.95",
+                            "12": "0.0900"
+                        },
+                        {
+                            "0": 7,
+                            "1": 4,
+                            "2": 502,
+                            "3": 3,
+                            "4": "50.00",
+                            "5": "27.00",
+                            "6": "0.1800",
+                            "7": "150.00",
+                            "8": "123.00",
+                            "9": "60.27",
+                            "10": "60.27",
+                            "11": "123.00",
+                            "12": "0.4900"
+                        },
+                        {
+                            "0": 8,
+                            "1": 4,
+                            "2": 1014,
+                            "3": 4,
+                            "4": "49.98",
+                            "5": "39.98",
+                            "6": "0.2000",
+                            "7": "199.92",
+                            "8": "159.94",
+                            "9": "33.59",
+                            "10": "33.59",
+                            "11": "159.94",
+                            "12": "0.2100"
+                        },
+                        {
+                            "0": 9,
+                            "1": 5,
+                            "2": 957,
+                            "3": 1,
+                            "4": "299.98",
+                            "5": "54.00",
+                            "6": "0.1800",
+                            "7": "299.98",
+                            "8": "245.98",
+                            "9": "92.24",
+                            "10": "92.24",
+                            "11": "245.98",
+                            "12": "0.3800"
+                        },
+                        {
+                            "0": 10,
+                            "1": 5,
+                            "2": 365,
+                            "3": 5,
+                            "4": "59.99",
+                            "5": "0.00",
+                            "6": "0.0000",
+                            "7": "299.95",
+                            "8": "299.95",
+                            "9": "143.98",
+                            "10": "143.98",
+                            "11": "299.95",
+                            "12": "0.4800"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "order_item_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "order_id",
+                            "field": "1",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "product_id",
+                            "field": "2",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "quantity",
+                            "field": "3",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "product_price",
+                            "field": "4",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "discount",
+                            "field": "5",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "discount_rate",
+                            "field": "6",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "sales",
+                            "field": "7",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "order_item_total",
+                            "field": "8",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "profit_per_order",
+                            "field": "9",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "benefit_per_order",
+                            "field": "10",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "sales_per_customer",
+                            "field": "11",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "profit_ratio",
+                            "field": "12",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 1.6ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 4,
+                    "sql": "\n\n-- Inspect order item records\n\nSELECT * FROM order_items LIMIT 10",
+                    "updatable": true,
+                    "fullTableName": "order_items"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 167,
+                "end": 167,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
