@@ -1,0 +1,99 @@
+# ============================================================
+# SupplyChainIQ - Git Ignore Configuration
+# ============================================================
+
+# ------------------------------------------------------------
+# Environment variables and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------
+# Python virtual environments
+# ------------------------------------------------------------
+.venv/
+venv/
+env/
+
+# ------------------------------------------------------------
+# Python cache and compiled files
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ------------------------------------------------------------
+# Local datasets - do not upload large/private data files
+# ------------------------------------------------------------
+data/raw/*
+data/staging/*
+data/processed/*
+
+# Keep directory structure in Git
+!data/raw/.gitkeep
+!data/staging/.gitkeep
+!data/processed/.gitkeep
+
+# ------------------------------------------------------------
+# Jupyter Notebook temporary files
+# ------------------------------------------------------------
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# ------------------------------------------------------------
+# Logs and temporary files
+# ------------------------------------------------------------
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+~$*
+
+# ------------------------------------------------------------
+# IDE and editor settings
+# ------------------------------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# ------------------------------------------------------------
+# Operating system files
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------------------------
+# Database backups and exports
+# ------------------------------------------------------------
+*.sql.gz
+*.dump
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+
+# ------------------------------------------------------------
+# Build and distribution files
+# ------------------------------------------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ------------------------------------------------------------
+# Keep project deliverables tracked:
+# - SQL scripts and MySQL notebooks
+# - Python source code and tests
+# - Power BI dashboard (.pbix)
+# - Dashboard screenshots
+# - Documentation and README
+# - requirements.txt
+# ------------------------------------------------------------
